@@ -17,6 +17,9 @@
 #include <SDL_metal.h>
 #include <mach/mach.h>
 #endif
+#ifdef PS2_IOS
+#include "ios_touch.hpp"
+#endif
 #ifndef _WIN32
 #include <sys/resource.h>
 #include <unistd.h>
@@ -213,6 +216,18 @@ bool attach_gpu() {
         if (!g_metal_view) return false;
         target.kind = ps2::WindowTarget::Metal;
         target.surface = SDL_Metal_GetLayer(g_metal_view);
+        break;
+#endif
+#if defined(__APPLE__) && defined(SDL_VIDEO_DRIVER_UIKIT)
+    case SDL_SYSWM_UIKIT:
+        // iOS: the same Metal layer path as the Mac, on SDL's UIKit view
+        g_metal_view = SDL_Metal_CreateView(g_window);
+        if (!g_metal_view) return false;
+        target.kind = ps2::WindowTarget::Metal;
+        target.surface = SDL_Metal_GetLayer(g_metal_view);
+#ifdef PS2_IOS
+        ios_touch::install(g_window);  // the on-screen pad goes over the picture
+#endif
         break;
 #endif
 #if defined(SDL_VIDEO_DRIVER_X11)
@@ -777,6 +792,12 @@ void poll_port(int port) {
     std::uint8_t l2 = 0xFF, r2 = 0xFF;
     std::uint8_t lx = 0x80, ly = 0x80, rx = 0x80, ry = 0x80;
     if (port == 0) read_keyboard(pressed, lx, ly, rx, ry);
+#ifdef PS2_IOS
+    if (port == 0) {
+        ios_touch::set_visible(pad == nullptr);  // a game controller takes over: the on-screen pad hides
+        if (!pad) ios_touch::read(pressed, lx, ly);
+    }
+#endif
     if (pad) {
         for (const PadBinding &b : kPadButtons)
             if (b.button != SDL_CONTROLLER_BUTTON_BACK && SDL_GameControllerGetButton(pad, b.button)) pressed |= b.mask;
@@ -1562,6 +1583,15 @@ void show_speed() {
                   (cpu - cpu_start) / seconds * 100.0, (gpu - gpu_start) / (seconds * 10.0), resident_mb(), queued, stretched);
     g_speed_title = title;
     refresh_title();
+#ifdef PS2_IOS
+    {  // no title bar on iOS: the same line in the log every 5 s, with the game's frame
+        static int every = 0;
+        static const char *const kThermal[] = {"nominal", "fair", "serious", "critical"};  // a warm phone slows its GPU down
+        if (++every % 5 == 0)
+            std::fprintf(stderr, "[speed] frame %llu: %s  thermal %s\n", static_cast<unsigned long long>(ps2::frames_run()), title + 19,
+                         kThermal[std::clamp(ios_touch::thermal_state(), 0, 3)]);
+    }
+#endif
     start = now;
     frames = 0;
     cpu_start = cpu;
@@ -1868,6 +1898,13 @@ bool open_window(bool fullscreen) {
     g_beep_on = no_beep.empty() || no_beep == "0";
     g_pad_log = !pad_log.empty() && pad_log != "0";
     if (!script.empty()) SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");
+#ifdef PS2_IOS
+    SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight");
+    SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS, "0");      // the on-screen pad reads the touches itself
+    SDL_SetHint(SDL_HINT_ACCELEROMETER_AS_JOYSTICK, "0");  // the phone's tilt is not a controller
+    SDL_SetHint(SDL_HINT_IOS_HIDE_HOME_INDICATOR, "2");  // hidden, and edge swipes need a second swipe
+    SDL_SetHint(SDL_HINT_AUDIO_CATEGORY, "playback");    // sound plays with the ring/silent switch on silent too
+#endif
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMECONTROLLER) != 0) {
         std::fprintf(stderr, "SDL: %s\n", SDL_GetError());
         return false;
@@ -1909,6 +1946,9 @@ bool open_window(bool fullscreen) {
     g_sharp_now = ps2::os::env("PS2_SHARP_2D").empty() ? 1 : std::clamp(std::atoi(ps2::os::env("PS2_SHARP_2D").c_str()), 0, 2);
     g_sharp_next = g_sharp_locked ? g_sharp_now : (g_keys.sharp_2d >= 0 ? g_keys.sharp_2d : g_sharp_now);
     Uint32 flags = SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI | (fullscreen ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0u);
+#ifdef PS2_IOS
+    flags = SDL_WINDOW_FULLSCREEN | SDL_WINDOW_BORDERLESS | SDL_WINDOW_ALLOW_HIGHDPI;
+#endif
 #ifdef __APPLE__
     if (!std::getenv("PS2_SDL_RENDERER")) flags |= SDL_WINDOW_METAL;
 #endif

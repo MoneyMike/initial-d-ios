@@ -1,6 +1,13 @@
 cmake_minimum_required(VERSION 3.20)
 project(ps2-native-recomp CXX)
 
+# iOS (cmake -DCMAKE_SYSTEM_NAME=iOS, ios/build.sh): no compiler on the device, so code the build does not have runs in the interpreter
+# (PS2_NO_LIVE), and the host code becomes a static library (ps2host) that the Xcode app in ios/ links.
+if(CMAKE_SYSTEM_NAME STREQUAL "iOS")
+    set(PS2_IOS ON)
+    enable_language(OBJCXX)
+endif()
+
 # Only clang builds the project (Clang, AppleClang, llvm-mingw; emcc is clang too): the vector units use clang builtins such as
 # __builtin_elementwise_min and __builtin_reduce_or (ps2/vu_ops.hpp) that GCC and MSVC lack. Stop here with a clear message
 # instead of hundreds of compile errors later. scripts/cxx.sh finds a clang++.
@@ -114,7 +121,10 @@ else()
     target_compile_options(ps2runtime PRIVATE -Wall -Wextra)
     # the interpreter (runtime/src/interp.cpp) decodes with the recompiler's tables
     target_include_directories(ps2runtime PRIVATE recomp)
-    if(NOT EMSCRIPTEN)
+    if(PS2_IOS)
+        target_compile_definitions(ps2runtime PUBLIC PS2_NO_LIVE PS2_IOS)
+    endif()
+    if(NOT EMSCRIPTEN AND NOT PS2_IOS)
         # Vector programs the build does not know are compiled while the game runs (runtime/src/vu_live.cpp, docs/vu-live.md): the
         # generator is the one of the vurecomp tool, and the headers its output includes are embedded in the runner.
         target_sources(ps2runtime PRIVATE recomp/vurecomp_gen.cpp)
@@ -293,7 +303,9 @@ if(EMSCRIPTEN OR EXISTS "${PS2_WGPU_DIR}/lib/libwgpu_native.a")
         else()
             target_link_libraries(ps2runtime ${PS2_API} "${PS2_WGPU_DIR}/lib/libwgpu_native.a" dl pthread m)
         endif()
-        if(APPLE)
+        if(PS2_IOS)
+            target_link_libraries(ps2runtime ${PS2_API} "-framework Metal" "-framework QuartzCore" "-framework Foundation" "-framework CoreFoundation" "-framework IOSurface" "-framework UIKit" objc)
+        elseif(APPLE)
             target_link_libraries(ps2runtime ${PS2_API} "-framework Metal" "-framework QuartzCore" "-framework Foundation" "-framework CoreFoundation" "-framework IOKit" "-framework IOSurface" objc)
         endif()
     endif()
@@ -763,6 +775,18 @@ if(PS2_GENERATED)
             -sEXPORTED_RUNTIME_METHODS=callMain,addRunDependency,removeRunDependency,HEAPU8,ENV
             --shell-file ${CMAKE_SOURCE_DIR}/web/shell.html --preload-file ${PS2_WEB_ELF}@/game/core.elf)
         set_target_properties(ps2web PROPERTIES SUFFIX ".html" LINK_DEPENDS ${CMAKE_SOURCE_DIR}/web/shell.html)
+        return()
+    endif()
+
+    if(PS2_IOS)
+        # The runner as a library: ios/ links it into the app, whose SDL_main (host/ios_main.mm) calls ps2run_main.
+        find_package(SDL2 REQUIRED CONFIG)
+        add_library(ps2host STATIC host/main.cpp host/crash.cpp host/switch_file.cpp host/window.cpp host/keymap.cpp host/quickmenu.cpp
+            host/stretch.cpp host/ios_touch.mm)
+        target_compile_definitions(ps2host PRIVATE PS2_WINDOW SDL_MAIN_HANDLED)
+        set_source_files_properties(host/main.cpp PROPERTIES COMPILE_DEFINITIONS "main=ps2run_main")
+        set_source_files_properties(host/ios_touch.mm PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
+        target_link_libraries(ps2host PUBLIC ps2game ps2runtime SDL2::SDL2-static)
         return()
     endif()
 

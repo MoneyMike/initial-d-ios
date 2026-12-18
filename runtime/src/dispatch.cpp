@@ -474,6 +474,18 @@ void dispatch(Cpu &c, std::uint32_t, std::uint32_t depth) {
             if (translated || !ee::live::translate_missing(pc)) break;
         }
         record_miss(pc);
+#ifdef PS2_NO_LIVE
+        // No compiler to call (iOS): the interpreter runs code the build does not have and goes back to translated code where it calls or
+        // returns into some. The miss is still written to --misses, so a later build can translate it ahead of time.
+        {
+            static std::uint32_t s_told = 0;
+            if (s_told < 64) {
+                ++s_told;
+                std::fprintf(stderr, "[ee] no translated code at 0x%08X (ra 0x%08X): interpreting\n", pc, c.r[31].w[0]);
+            }
+        }
+        [[clang::musttail]] return interpret(c, 0u, depth);
+#endif
         char reason[64];
         std::snprintf(reason, sizeof reason, "missing code at 0x%08X (ra 0x%08X)", pc, c.r[31].w[0]);
         std::fprintf(stderr, "[ee] no translated code at 0x%08X (ra 0x%08X)\n", pc, c.r[31].w[0]);

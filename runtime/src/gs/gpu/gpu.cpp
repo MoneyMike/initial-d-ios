@@ -5047,6 +5047,14 @@ static bool open_backend([[maybe_unused]] std::uint32_t backends, const char *na
     WGPULimits limits = WGPU_LIMITS_INIT;
     limits.maxStorageBufferBindingSize = supported.maxStorageBufferBindingSize;
     limits.maxBufferSize = supported.maxBufferSize;
+#ifdef PS2_IOS
+    // On iOS wgpu starts the device at its downlevel defaults (4 storage buffers per stage), below what the draw programs bind (7):
+    // ask for everything the adapter has.
+    limits = supported;
+    limits.nextInChain = nullptr;
+    std::fprintf(stderr, "[gpu] limits: %u storage buffers and %u storage textures per stage, %u bindings per group\n", supported.maxStorageBuffersPerShaderStage,
+                 supported.maxStorageTexturesPerShaderStage, supported.maxBindingsPerBindGroup);
+#endif
     WGPUDeviceDescriptor dd = WGPU_DEVICE_DESCRIPTOR_INIT;
     dd.requiredLimits = &limits;
     WGPUFeatureName features[2];

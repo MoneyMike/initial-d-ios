@@ -1,0 +1,78 @@
+--- src/video/uikit/SDL_uikitwindow.m.orig	2026-12-11 18:42:42
++++ src/video/uikit/SDL_uikitwindow.m	2026-12-11 18:42:42
+@@ -65,6 +65,27 @@
+ 
+ @end
+ 
++
++/* iOS 27 SDKs: apps must use the scene life cycle, and a window shows only when it belongs to a UIWindowScene. The app's scene,
++   when it has one (ps2-native-recomp iOS port). */
++static UIWindow *SDL_UIKit_NewWindow(Class cls, CGRect frame)
++{
++#if !TARGET_OS_TV
++    if (@available(iOS 13.0, *)) {
++        UIWindowScene *any = nil;
++        for (UIScene *scene in [UIApplication sharedApplication].connectedScenes) {
++            if (![scene isKindOfClass:[UIWindowScene class]]) continue;
++            if (scene.activationState == UISceneActivationStateForegroundActive || scene.activationState == UISceneActivationStateForegroundInactive) {
++                return [[cls alloc] initWithWindowScene:(UIWindowScene *)scene];
++            }
++            if (!any) any = (UIWindowScene *)scene;
++        }
++        if (any) return [[cls alloc] initWithWindowScene:any];
++    }
++#endif
++    return [[cls alloc] initWithFrame:frame];
++}
++
+ @implementation SDL_uikitwindow
+ 
+ - (void)layoutSubviews
+@@ -207,7 +228,7 @@
+ 
+         /* ignore the size user requested, and make a fullscreen window */
+         /* !!! FIXME: can we have a smaller view? */
+-        uiwindow = [[SDL_uikitwindow alloc] initWithFrame:data.uiscreen.bounds];
++        uiwindow = (SDL_uikitwindow *)SDL_UIKit_NewWindow([SDL_uikitwindow class], data.uiscreen.bounds);
+ 
+         /* put the window on an external display if appropriate. */
+         if (data.uiscreen != [UIScreen mainScreen]) {
+--- src/video/uikit/SDL_uikitmessagebox.m.orig	2026-12-11 18:42:42
++++ src/video/uikit/SDL_uikitmessagebox.m	2026-12-11 18:42:42
+@@ -28,6 +28,27 @@
+ 
+ /* Display a UIKit message box */
+ 
++
++/* iOS 27 SDKs: apps must use the scene life cycle, and a window shows only when it belongs to a UIWindowScene. The app's scene,
++   when it has one (ps2-native-recomp iOS port). */
++static UIWindow *SDL_UIKit_NewWindow(Class cls, CGRect frame)
++{
++#if !TARGET_OS_TV
++    if (@available(iOS 13.0, *)) {
++        UIWindowScene *any = nil;
++        for (UIScene *scene in [UIApplication sharedApplication].connectedScenes) {
++            if (![scene isKindOfClass:[UIWindowScene class]]) continue;
++            if (scene.activationState == UISceneActivationStateForegroundActive || scene.activationState == UISceneActivationStateForegroundInactive) {
++                return [[cls alloc] initWithWindowScene:(UIWindowScene *)scene];
++            }
++            if (!any) any = (UIWindowScene *)scene;
++        }
++        if (any) return [[cls alloc] initWithWindowScene:any];
++    }
++#endif
++    return [[cls alloc] initWithFrame:frame];
++}
++
+ static SDL_bool s_showingMessageBox = SDL_FALSE;
+ 
+ SDL_bool UIKit_ShowingMessageBox(void)
+@@ -99,7 +120,7 @@
+     }
+ 
+     if (window == nil || window.rootViewController == nil) {
+-        alertwindow = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
++        alertwindow = SDL_UIKit_NewWindow([UIWindow class], [UIScreen mainScreen].bounds);
+         alertwindow.rootViewController = [UIViewController new];
+         alertwindow.windowLevel = UIWindowLevelAlert;
+ 

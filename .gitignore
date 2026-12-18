@@ -75,3 +75,6 @@ __pycache__/
 
 # Games packed into one file (scripts/extract_disc.py bundle).
 /dist/
+
+# per-Mac signing settings for ios/build.sh
+/ios/local.env
