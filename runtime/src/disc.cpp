@@ -12,6 +12,7 @@
 #include <map>
 #include <set>
 #include <string_view>
+#include <vector>
 
 namespace ps2::disc {
 
@@ -37,6 +38,63 @@ std::uint32_t u32(const std::uint8_t *p) {
     std::memcpy(&v, p, 4);
     return v;
 }
+
+// PS2_DISC_PATCH=<file>: sectors served from a patch file instead of the image (a translation's changed files), the image itself is
+// never written. The file is "PS2DISCPATCH1\n" and then records of (u32 first sector, u32 sector count, count x 2048 bytes), little
+// endian. Read once, at the first disc read.
+struct PatchRange {
+    std::uint32_t first = 0, count = 0;
+    std::vector<std::uint8_t> data;
+};
+std::vector<PatchRange> g_patches;
+
+void load_patches() {
+    static bool loaded = false;
+    if (loaded) return;
+    loaded = true;
+    const std::string path = os::env("PS2_DISC_PATCH");
+    if (path.empty()) return;
+    std::FILE *f = os::open(path, "rb");
+    if (!f) {
+        std::fprintf(stderr, "[disc] patch %s: cannot open it, the disc is read as it is\n", path.c_str());
+        return;
+    }
+    char magic[14] = {};
+    std::size_t sectors = 0;
+    if (std::fread(magic, 1, 14, f) != 14 || std::memcmp(magic, "PS2DISCPATCH1\n", 14) != 0) {
+        std::fprintf(stderr, "[disc] patch %s: not a disc patch file, the disc is read as it is\n", path.c_str());
+        std::fclose(f);
+        return;
+    }
+    for (;;) {
+        std::uint8_t head[8];
+        if (std::fread(head, 1, 8, f) != 8) break;
+        PatchRange r;
+        r.first = u32(head);
+        r.count = u32(head + 4);
+        r.data.resize(static_cast<std::size_t>(r.count) * kSector);
+        if (!r.count || std::fread(r.data.data(), 1, r.data.size(), f) != r.data.size()) {
+            std::fprintf(stderr, "[disc] patch %s: cut short, the disc is read as it is\n", path.c_str());
+            g_patches.clear();
+            std::fclose(f);
+            return;
+        }
+        sectors += r.count;
+        g_patches.push_back(std::move(r));
+    }
+    std::fclose(f);
+    std::fprintf(stderr, "[disc] patch %s: %zu ranges, %zu sectors replaced\n", path.c_str(), g_patches.size(), sectors);
+}
+
+void apply_patches(std::uint32_t sector, std::uint32_t count, void *out) {
+    for (const PatchRange &r : g_patches) {
+        const std::uint32_t lo = std::max(sector, r.first), hi = std::min(sector + count, r.first + r.count);
+        if (lo >= hi) continue;
+        std::memcpy(static_cast<std::uint8_t *>(out) + static_cast<std::size_t>(lo - sector) * kSector,
+                    r.data.data() + static_cast<std::size_t>(lo - r.first) * kSector, static_cast<std::size_t>(hi - lo) * kSector);
+    }
+}
+
 
 std::string upper(std::string s) {
     for (char &c : s) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
@@ -190,6 +248,10 @@ bool read(std::uint32_t sector, std::uint32_t count, void *out) {
         if (ms > hitch::threshold_ms() / 3) std::fprintf(stderr, "[hitch] disc read of %u sectors at sector %u (%.1f MB) took %.1f ms\n", count, sector, want / 1048576.0, ms);
     }
     if (got < want) std::memset(static_cast<std::uint8_t *>(out) + got, 0, want - got);
+    if (g_indexed) {
+        load_patches();
+        if (!g_patches.empty()) apply_patches(sector, count, out);
+    }
     // A game on a two-layer disc reads the second layer with the same sector numbers, which simply continue: the layer
     // boundary is not a gap in the image. Say so once, and say it when a read comes back short (the rest is filled with
     // zeros, which would otherwise go unnoticed). PS2_TRACE_DISC=1 prints every read in layer 1 and past the 4 GiB line.
