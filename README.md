@@ -2,6 +2,10 @@
 
 # ps2-native-recomp
 
+> **This fork:** Initial D Special Stage on iPhone, in English. An iOS build of the runner and an English translation of the
+> menus, story, part names and save screens, built from your own disc (no game data in the repository). See
+> **[ios/README.md](ios/README.md)**.
+
 Turns a PS2 game disc you own into a native Windows or Linux program by static recompilation: the code of the PS2's
 main processor is translated to C++ and compiled, and the rest of the console is emulated. 81 games work as far as they
 have been tested, 35 of them out of the box, with no game-specific code in the runtime. God of War II has been played from start to
