@@ -1,0 +1,2132 @@
+{
+ "160d4ec09e973202": [
+  {
+   "box": 0,
+   "en": "This game is a work of fiction.",
+   "align": "left"
+  },
+  {
+   "box": 1,
+   "en": "When you drive a real car, obey the traffic rules",
+   "align": "left"
+  },
+  {
+   "box": 2,
+   "en": "and always drive safely.",
+   "align": "left"
+  }
+ ],
+ "e95d9590e5499d7f": [
+  {
+   "box": 0,
+   "en": "Replay & Records",
+   "align": "left",
+   "fill": "#141414",
+   "outline": "#d8d8d8",
+   "size": 17
+  },
+  {
+   "box": 2,
+   "en": "Iketani's Cars",
+   "align": "left",
+   "fill": "#141414",
+   "outline": "#d8d8d8",
+   "size": 17
+  },
+  {
+   "box": 4,
+   "en": "Time Attack",
+   "align": "left",
+   "fill": "#141414",
+   "outline": "#d8d8d8",
+   "size": 17
+  },
+  {
+   "box": 6,
+   "en": "Street Legend",
+   "align": "left",
+   "fill": "#141414",
+   "outline": "#d8d8d8",
+   "size": 17
+  },
+  {
+   "box": 8,
+   "en": "Save & Load",
+   "align": "left",
+   "fill": "#141414",
+   "outline": "#d8d8d8",
+   "size": 17
+  },
+  {
+   "box": 9,
+   "en": "Story",
+   "align": "left",
+   "fill": "#141414",
+   "outline": "#d8d8d8",
+   "size": 17
+  },
+  {
+   "box": 10,
+   "en": "Options",
+   "align": "left",
+   "fill": "#141414",
+   "outline": "#d8d8d8",
+   "size": 17
+  }
+ ],
+ "25e57038ba61deed": [
+  {
+   "region": [
+    0,
+    60,
+    175,
+    122
+   ],
+   "pick": "bright",
+   "rows": 3,
+   "erase": "median",
+   "en": [
+    "The Garage is full.",
+    "To pick a new car,",
+    "delete one first."
+   ],
+   "align": "left",
+   "font": "narrow"
+  },
+  {
+   "box": 1,
+   "en": "STREET LEGEND",
+   "font": "italic",
+   "fill": "#ffffff",
+   "outline": "#000000",
+   "shadow": "#3a0000"
+  },
+  {
+   "box": 2,
+   "en": "TIME ATTACK",
+   "font": "italic",
+   "fill": "#ffffff",
+   "outline": "#000000",
+   "shadow": "#3a0000"
+  }
+ ],
+ "40b2ad12840d9b00": [
+  {
+   "box": 0,
+   "en": "To race with a new car, choose New Car.",
+   "align": "left",
+   "font": "narrow"
+  },
+  {
+   "box": 1,
+   "en": "To race with a car you already own,",
+   "align": "left",
+   "font": "narrow"
+  },
+  {
+   "box": 2,
+   "cols": 3,
+   "en": [
+    "choose Garage.",
+    "",
+    ""
+   ],
+   "align": "left",
+   "font": "narrow"
+  },
+  {
+   "box": 3,
+   "en": "New Car",
+   "font": "black"
+  },
+  {
+   "box": 4,
+   "en": "Garage",
+   "font": "black"
+  }
+ ],
+ "f05ef19c3fa2bdc2": [
+  {
+   "region": [
+    60,
+    0,
+    170,
+    40
+   ],
+   "pick": "bright",
+   "en": "Car",
+   "erase": "ring"
+  }
+ ],
+ "6bb006af039ba0a5": [
+  {
+   "boxes": [
+    0,
+    1
+   ],
+   "en": "PROJECT D",
+   "font": "italic",
+   "fill": "#ffffff",
+   "outline": "#000000",
+   "shadow": "#3a0000"
+  },
+  {
+   "boxes": [
+    2,
+    3
+   ],
+   "en": "SELECT A MAKER",
+   "font": "italic",
+   "fill": "#ffffff",
+   "outline": "#000000",
+   "shadow": "#3a0000"
+  }
+ ],
+ "3d4f558ca8b708e0": [
+  {
+   "boxes": [
+    0,
+    1
+   ],
+   "en": "GARAGE: SELECT YOUR CAR",
+   "font": "italic",
+   "fill": "#ffffff",
+   "outline": "#000000",
+   "shadow": "#3a0000"
+  },
+  {
+   "region": [
+    20,
+    150,
+    240,
+    232
+   ],
+   "pick": "#40d840",
+   "tol": 160,
+   "rows": 2,
+   "erase": "ring",
+   "en": [
+    "You don't own any cars yet.",
+    "Please choose a new car."
+   ]
+  }
+ ],
+ "24637539a64923bc": [
+  {
+   "region": [
+    38,
+    4,
+    140,
+    34
+   ],
+   "pick": "#d04040",
+   "tol": 170,
+   "en": "Up/Down:",
+   "align": "left",
+   "fill": "#e03838",
+   "outline": "#240404",
+   "erase_region": true
+  },
+  {
+   "region": [
+    4,
+    34,
+    140,
+    62
+   ],
+   "pick": "#d04040",
+   "tol": 170,
+   "en": "Change Color",
+   "align": "left",
+   "fill": "#e03838",
+   "outline": "#240404",
+   "erase_region": true
+  },
+  {
+   "region": [
+    165,
+    0,
+    250,
+    30
+   ],
+   "pick": "bright",
+   "en": "Drivetrain",
+   "erase": "ring"
+  }
+ ],
+ "a75090b4c4af50c4": [
+  {
+   "box": 0,
+   "en": "Kenta",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 1,
+   "en": "Itsuki",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 2,
+   "en": "Kawai",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 3,
+   "en": "Kyoko",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 4,
+   "en": "Takumi",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 5,
+   "en": "Keisuke",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 6,
+   "en": "Shingo",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 7,
+   "en": "Ryosuke",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 8,
+   "en": "Nakazato",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 9,
+   "en": "Kenji",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 10,
+   "en": "The Tokyo Duo",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 11,
+   "en": "Iketani",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 12,
+   "en": "Nobuhiko",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 13,
+   "en": "Wataru",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 14,
+   "en": "Mako & Sayuki",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 15,
+   "en": "Sakamoto",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 17,
+   "en": "Bunta",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 19,
+   "en": "Tooru",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 21,
+   "en": "Daiki",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 23,
+   "en": "Smiley Sakai",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 25,
+   "en": "Tachi",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 27,
+   "en": "Iwaki",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 29,
+   "en": "Sudo",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 30,
+   "en": "Kai",
+   "font": "narrowitalic"
+  },
+  {
+   "box": 31,
+   "en": "Car",
+   "font": "narrowitalic"
+  }
+ ],
+ "e9d88953d80b29a0": [
+  {
+   "box": 1,
+   "en": "Type",
+   "font": "narrow"
+  }
+ ],
+ "92414ef2f1efe793": [
+  {
+   "boxes": [
+    0,
+    1
+   ],
+   "en": "SELECT A PARTS KIT",
+   "font": "italic",
+   "fill": "#ffffff",
+   "outline": "#000000",
+   "shadow": "#3a0000"
+  }
+ ],
+ "4a19619c81b1ca81": [
+  {
+   "region": [
+    2,
+    2,
+    80,
+    38
+   ],
+   "pick": "bright",
+   "en": "KIT A",
+   "erase": "ring"
+  },
+  {
+   "region": [
+    113,
+    2,
+    191,
+    38
+   ],
+   "pick": "bright",
+   "en": "KIT C",
+   "erase": "ring"
+  },
+  {
+   "region": [
+    2,
+    57,
+    80,
+    93
+   ],
+   "pick": "bright",
+   "en": "KIT B",
+   "erase": "ring"
+  },
+  {
+   "region": [
+    113,
+    57,
+    191,
+    93
+   ],
+   "pick": "bright",
+   "en": "KIT D",
+   "erase": "ring"
+  },
+  {
+   "region": [
+    2,
+    113,
+    80,
+    149
+   ],
+   "pick": "bright",
+   "en": "Stock",
+   "erase": "ring"
+  },
+  {
+   "region": [
+    131,
+    132,
+    214,
+    157
+   ],
+   "pick": "bright",
+   "en": "Parts Maker",
+   "erase": "ring",
+   "font": "narrow"
+  },
+  {
+   "region": [
+    131,
+    164,
+    214,
+    189
+   ],
+   "pick": "bright",
+   "en": "Fitted Parts",
+   "erase": "ring",
+   "font": "narrow"
+  },
+  {
+   "box": 7,
+   "en": "The Stock kit has",
+   "align": "left",
+   "font": "narrow"
+  },
+  {
+   "box": 8,
+   "en": "no body parts",
+   "align": "left",
+   "font": "narrow"
+  },
+  {
+   "box": 10,
+   "en": "to change.",
+   "align": "left",
+   "font": "narrow"
+  }
+ ],
+ "d1ae638094ccde94": [
+  {
+   "boxes": [
+    0,
+    1
+   ],
+   "en": "SELECT A PARTS KIT",
+   "font": "italic",
+   "fill": "#ffffff",
+   "outline": "#000000",
+   "shadow": "#3a0000"
+  },
+  {
+   "boxes": [
+    2,
+    3
+   ],
+   "en": "ENTER YOUR NAME",
+   "font": "italic",
+   "fill": "#ffffff",
+   "outline": "#000000",
+   "shadow": "#3a0000"
+  }
+ ],
+ "072465651ea7f695": [
+  {
+   "boxes": [
+    0,
+    1
+   ],
+   "en": "ADD THIS CAR TO THE GARAGE?",
+   "font": "italic",
+   "fill": "#ffffff",
+   "outline": "#000000",
+   "shadow": "#3a0000"
+  }
+ ],
+ "fa852085505fbf85": [
+  {
+   "box": 4,
+   "en": "Yes",
+   "font": "italic"
+  },
+  {
+   "region": [
+    2,
+    126,
+    110,
+    176
+   ],
+   "pick": "#3040c0",
+   "tol": 200,
+   "en": "No",
+   "font": "italic",
+   "fill": "#3048d8",
+   "outline": "#0c0c30",
+   "erase_region": true
+  }
+ ],
+ "c33af5b55ee8ba35": [
+  {
+   "boxes": [
+    0,
+    1
+   ],
+   "en": "SELECT YOUR CAR",
+   "font": "italic",
+   "fill": "#ffffff",
+   "outline": "#000000",
+   "shadow": "#3a0000"
+  },
+  {
+   "boxes": [
+    2,
+    3
+   ],
+   "en": "SELECT TRANSMISSION",
+   "font": "italic",
+   "fill": "#ffffff",
+   "outline": "#000000",
+   "shadow": "#3a0000"
+  }
+ ],
+ "a491576237f8c2ae": [
+  {
+   "rect": [
+    160,
+    62,
+    230,
+    83
+   ],
+   "en": "Manual",
+   "align": "left",
+   "font": "narrow"
+  },
+  {
+   "rect": [
+    160,
+    84,
+    250,
+    104
+   ],
+   "en": "Automatic",
+   "align": "left",
+   "font": "narrow"
+  },
+  {
+   "box": 1,
+   "en": "5-spd",
+   "font": "narrow"
+  },
+  {
+   "box": 2,
+   "en": "6-spd",
+   "font": "narrow"
+  }
+ ],
+ "b9b745e8bfde6f16": [
+  {
+   "region": [
+    184,
+    2,
+    252,
+    100
+   ],
+   "pick": "bright",
+   "rows": 4,
+   "en": [
+    "Easy",
+    "Normal",
+    "Hard",
+    "Expert"
+   ],
+   "erase": "clear",
+   "font": "narrow"
+  }
+ ],
+ "863c5a2830611b65": [
+  {
+   "rect": [
+    0,
+    3,
+    100,
+    62
+   ],
+   "en": "Myogi",
+   "font": "black",
+   "fill": "#141414",
+   "outline": "#f0f0f0"
+  },
+  {
+   "rect": [
+    100,
+    3,
+    199,
+    62
+   ],
+   "en": "Akina",
+   "font": "black",
+   "fill": "#141414",
+   "outline": "#f0f0f0"
+  },
+  {
+   "rect": [
+    0,
+    66,
+    101,
+    125
+   ],
+   "en": "Akagi",
+   "font": "black",
+   "fill": "#141414",
+   "outline": "#f0f0f0"
+  },
+  {
+   "rect": [
+    101,
+    66,
+    201,
+    125
+   ],
+   "en": "Usui",
+   "font": "black",
+   "fill": "#141414",
+   "outline": "#f0f0f0"
+  },
+  {
+   "box": 2,
+   "en": "Happogahara",
+   "font": "black",
+   "fill": "#141414",
+   "outline": "#f0f0f0"
+  },
+  {
+   "box": 3,
+   "en": "Irohazaka",
+   "font": "black",
+   "fill": "#141414",
+   "outline": "#f0f0f0"
+  }
+ ],
+ "d09d6faa527371a5": [
+  {
+   "region": [
+    2,
+    4,
+    80,
+    28
+   ],
+   "pick": "#203090",
+   "tol": 160,
+   "en": "LEVEL",
+   "erase": "ring"
+  },
+  {
+   "region": [
+    40,
+    37,
+    140,
+    59
+   ],
+   "pick": "#203090",
+   "tol": 160,
+   "en": "RIVAL",
+   "erase": "ring"
+  }
+ ],
+ "70a78d6eec552819": [
+  {
+   "boxes": [
+    0,
+    1
+   ],
+   "en": "SELECT A COURSE",
+   "font": "italic",
+   "fill": "#ffffff",
+   "outline": "#000000",
+   "shadow": "#3a0000"
+  },
+  {
+   "boxes": [
+    2,
+    3
+   ],
+   "en": "SELECT A RIVAL",
+   "font": "italic",
+   "fill": "#ffffff",
+   "outline": "#000000",
+   "shadow": "#3a0000"
+  }
+ ],
+ "e7263977b5f18c79": [
+  {
+   "region": [
+    13,
+    11,
+    78,
+    39
+   ],
+   "pick": "bright",
+   "en": "Myogi",
+   "erase": "ring"
+  },
+  {
+   "region": [
+    94,
+    11,
+    159,
+    39
+   ],
+   "pick": "bright",
+   "en": "Usui",
+   "erase": "ring"
+  },
+  {
+   "region": [
+    175,
+    11,
+    239,
+    39
+   ],
+   "pick": "bright",
+   "en": "Akagi",
+   "erase": "ring"
+  },
+  {
+   "region": [
+    13,
+    52,
+    78,
+    80
+   ],
+   "pick": "bright",
+   "en": "Akina",
+   "erase": "ring"
+  },
+  {
+   "region": [
+    94,
+    52,
+    159,
+    80
+   ],
+   "pick": "bright",
+   "en": "Happogahara",
+   "erase": "ring",
+   "font": "narrow"
+  },
+  {
+   "region": [
+    175,
+    52,
+    239,
+    80
+   ],
+   "pick": "bright",
+   "en": "Irohazaka",
+   "erase": "ring",
+   "font": "narrow"
+  },
+  {
+   "region": [
+    13,
+    93,
+    78,
+    121
+   ],
+   "pick": "bright",
+   "en": "Shin Myogi",
+   "erase": "ring",
+   "font": "narrow"
+  },
+  {
+   "region": [
+    94,
+    93,
+    159,
+    121
+   ],
+   "pick": "bright",
+   "en": "Shin Usui",
+   "erase": "ring",
+   "font": "narrow"
+  },
+  {
+   "region": [
+    175,
+    93,
+    239,
+    121
+   ],
+   "pick": "bright",
+   "en": "Shomaru",
+   "erase": "ring",
+   "font": "narrow"
+  },
+  {
+   "region": [
+    13,
+    134,
+    78,
+    162
+   ],
+   "pick": "bright",
+   "en": "Momiji Line",
+   "erase": "ring",
+   "font": "narrow"
+  },
+  {
+   "region": [
+    94,
+    134,
+    159,
+    162
+   ],
+   "pick": "bright",
+   "en": "Shiona",
+   "erase": "ring",
+   "font": "narrow"
+  },
+  {
+   "region": [
+    175,
+    134,
+    239,
+    162
+   ],
+   "pick": "bright",
+   "en": "4 Passes",
+   "erase": "ring",
+   "font": "narrow"
+  }
+ ],
+ "b06e6187e0db1558": [
+  {
+   "rect": [
+    3,
+    3,
+    40,
+    39
+   ],
+   "en": "RACE",
+   "font": "black",
+   "fill": "#f0f0f0",
+   "outline": "#202020"
+  },
+  {
+   "rect": [
+    40,
+    3,
+    77,
+    39
+   ],
+   "en": "4",
+   "font": "black",
+   "fill": "#f0f0f0",
+   "outline": "#202020"
+  },
+  {
+   "rect": [
+    77,
+    3,
+    113,
+    39
+   ],
+   "en": "",
+   "font": "black",
+   "fill": "#f0f0f0",
+   "outline": "#202020"
+  },
+  {
+   "rect": [
+    2,
+    47,
+    41,
+    82
+   ],
+   "en": "1",
+   "font": "black",
+   "fill": "#f0f0f0",
+   "outline": "#202020"
+  },
+  {
+   "rect": [
+    43,
+    47,
+    81,
+    82
+   ],
+   "en": "2",
+   "font": "black",
+   "fill": "#f0f0f0",
+   "outline": "#202020"
+  },
+  {
+   "rect": [
+    83,
+    47,
+    122,
+    82
+   ],
+   "en": "3",
+   "font": "black",
+   "fill": "#f0f0f0",
+   "outline": "#202020"
+  },
+  {
+   "rect": [
+    1,
+    89,
+    63,
+    125
+   ],
+   "en": "FINAL",
+   "font": "black",
+   "fill": "#f0f0f0",
+   "outline": "#202020"
+  },
+  {
+   "rect": [
+    63,
+    89,
+    127,
+    125
+   ],
+   "en": "SPECIAL",
+   "font": "black",
+   "fill": "#f0f0f0",
+   "outline": "#202020"
+  }
+ ],
+ "42e1548beadecb58": [
+  {
+   "rect": [
+    3,
+    2,
+    69,
+    27
+   ],
+   "en": "Left",
+   "font": "italic"
+  },
+  {
+   "rect": [
+    70,
+    2,
+    111,
+    27
+   ],
+   "en": "Up",
+   "font": "italic"
+  },
+  {
+   "rect": [
+    2,
+    34,
+    67,
+    60
+   ],
+   "en": "Right",
+   "font": "italic"
+  },
+  {
+   "rect": [
+    69,
+    34,
+    111,
+    60
+   ],
+   "en": "Down",
+   "font": "italic"
+  },
+  {
+   "rect": [
+    3,
+    66,
+    45,
+    92
+   ],
+   "en": "Out",
+   "font": "italic"
+  },
+  {
+   "rect": [
+    46,
+    66,
+    93,
+    92
+   ],
+   "en": "Back",
+   "font": "italic"
+  },
+  {
+   "rect": [
+    94,
+    66,
+    126,
+    92
+   ],
+   "en": "Rain",
+   "font": "italic"
+  },
+  {
+   "rect": [
+    8,
+    98,
+    33,
+    124
+   ],
+   "en": "Day",
+   "font": "italic"
+  },
+  {
+   "rect": [
+    35,
+    98,
+    63,
+    124
+   ],
+   "en": "Night",
+   "font": "italic"
+  },
+  {
+   "rect": [
+    64,
+    98,
+    115,
+    124
+   ],
+   "en": "Clear",
+   "font": "italic"
+  }
+ ],
+ "1034685d5d8de42a": [
+  {
+   "box": 0,
+   "en": "Itsuki Takeuchi",
+   "font": "narrowitalic",
+   "align": "left"
+  },
+  {
+   "box": 1,
+   "en": "(Akina SpeedStars)",
+   "font": "narrowitalic",
+   "align": "left"
+  },
+  {
+   "box": 2,
+   "en": "Takumi Fujiwara",
+   "font": "narrowitalic",
+   "align": "left"
+  },
+  {
+   "box": 3,
+   "en": "(Akina SpeedStars)",
+   "font": "narrowitalic",
+   "align": "left"
+  },
+  {
+   "box": 4,
+   "en": "Shingo Shoji",
+   "font": "narrowitalic",
+   "align": "left"
+  },
+  {
+   "box": 5,
+   "en": "(Myogi NightKids)",
+   "font": "narrowitalic",
+   "align": "left"
+  },
+  {
+   "box": 6,
+   "en": "Takeshi Nakazato",
+   "font": "narrowitalic",
+   "align": "left"
+  },
+  {
+   "box": 7,
+   "en": "(Myogi NightKids)",
+   "font": "narrowitalic",
+   "align": "left"
+  }
+ ],
+ "330eb43a363ef954": [
+  {
+   "box": 0,
+   "en": "Irohazaka",
+   "font": "italic"
+  },
+  {
+   "box": 1,
+   "en": "Happogahara",
+   "font": "italic"
+  },
+  {
+   "rect": [
+    13,
+    117,
+    105,
+    164
+   ],
+   "en": "Akina",
+   "font": "italic"
+  },
+  {
+   "rect": [
+    105,
+    117,
+    197,
+    164
+   ],
+   "en": "Myogi",
+   "font": "italic"
+  },
+  {
+   "rect": [
+    13,
+    173,
+    106,
+    220
+   ],
+   "en": "Usui",
+   "font": "italic"
+  },
+  {
+   "rect": [
+    106,
+    173,
+    200,
+    220
+   ],
+   "en": "Akagi",
+   "font": "italic"
+  }
+ ],
+ "723f95e8822d3054": [
+  {
+   "rect": [
+    40,
+    2,
+    205,
+    23
+   ],
+   "en": "Up/Down: Change BGM",
+   "align": "left",
+   "fill": "#e03838",
+   "outline": "#240404"
+  }
+ ],
+ "8089448ca79feadb": [
+  {
+   "box": 0,
+   "en": "START: Skip",
+   "fill": "#e03030",
+   "outline": "#000000"
+  }
+ ],
+ "ce8231de041084b2": [
+  {
+   "box": 0,
+   "en": "ITSUKI",
+   "font": "black"
+  }
+ ],
+ "80ec4f4760dedba9": [
+  {
+   "region": [
+    40,
+    10,
+    121,
+    64
+   ],
+   "pick": "#1830a0",
+   "tol": 170,
+   "en": "Myogi",
+   "font": "italic",
+   "erase": "ring",
+   "align": "right"
+  }
+ ],
+ "79db1dfae488715f": [
+  {
+   "rect": [
+    2,
+    2,
+    78,
+    28
+   ],
+   "en": "RACE 1",
+   "font": "italic"
+  },
+  {
+   "rect": [
+    82,
+    2,
+    158,
+    28
+   ],
+   "en": "RACE 2",
+   "font": "italic"
+  },
+  {
+   "rect": [
+    162,
+    2,
+    238,
+    28
+   ],
+   "en": "RACE 3",
+   "font": "italic"
+  },
+  {
+   "rect": [
+    242,
+    2,
+    318,
+    28
+   ],
+   "en": "RACE 4",
+   "font": "italic"
+  },
+  {
+   "rect": [
+    322,
+    2,
+    398,
+    28
+   ],
+   "en": "FINAL",
+   "font": "italic"
+  },
+  {
+   "rect": [
+    402,
+    2,
+    478,
+    28
+   ],
+   "en": "SPECIAL",
+   "font": "italic"
+  }
+ ],
+ "b4f119905c87a2bc": [
+  {
+   "box": 0,
+   "en": "[Left",
+   "font": "italic",
+   "align": "left"
+  },
+  {
+   "box": 1,
+   "en": "[Right",
+   "font": "italic",
+   "align": "left"
+  },
+  {
+   "box": 2,
+   "en": "[Down",
+   "font": "italic",
+   "align": "left"
+  },
+  {
+   "box": 3,
+   "en": "[Up",
+   "font": "italic",
+   "align": "left"
+  },
+  {
+   "box": 4,
+   "en": "[Out",
+   "font": "italic",
+   "align": "left"
+  },
+  {
+   "box": 5,
+   "en": "[Back",
+   "font": "italic",
+   "align": "left"
+  },
+  {
+   "box": 6,
+   "en": "[Down",
+   "font": "italic",
+   "align": "left"
+  },
+  {
+   "box": 7,
+   "en": "[Reverse",
+   "font": "italic",
+   "align": "left"
+  }
+ ],
+ "915bc1610a3593dd": [
+  {
+   "box": 0,
+   "en": "Day",
+   "font": "italic"
+  },
+  {
+   "rect": [
+    35,
+    9,
+    56,
+    28
+   ],
+   "erase_rect": [
+    36,
+    9,
+    55,
+    29
+   ],
+   "en": "Night",
+   "font": "narrowitalic"
+  }
+ ],
+ "14544308f43973b9": [
+  {
+   "box": 0,
+   "en": "Clear]",
+   "font": "italic"
+  },
+  {
+   "box": 1,
+   "en": "Rain]",
+   "font": "italic"
+  }
+ ],
+ "2339459991a1414c": [
+  {
+   "box": 0,
+   "en": "ITSUKI",
+   "font": "bold"
+  }
+ ],
+ "a6fa1553b0c0b32c": [
+  {
+   "rect": [
+    28,
+    6,
+    97,
+    24
+   ],
+   "erase_rect": [
+    [
+     32,
+     6,
+     96,
+     23
+    ],
+    [
+     26,
+     10,
+     32,
+     23
+    ],
+    [
+     96,
+     8,
+     100,
+     21
+    ]
+   ],
+   "en": "Replay",
+   "erase": "tile:6",
+   "pad": 0,
+   "fill": "#eeeeee",
+   "outline": "#101010"
+  }
+ ],
+ "efc572fafec44672": [
+  {
+   "rect": [
+    28,
+    6,
+    97,
+    24
+   ],
+   "erase_rect": [
+    18,
+    4,
+    106,
+    27
+   ],
+   "en": "Save Replay",
+   "erase": "from:a6fa1553b0c0b32c",
+   "pad": 0,
+   "fill": "#eeeeee",
+   "outline": "#101010"
+  }
+ ],
+ "5ffd533b5ac4409b": [
+  {
+   "rect": [
+    28,
+    6,
+    97,
+    24
+   ],
+   "erase_rect": [
+    [
+     32,
+     6,
+     96,
+     23
+    ],
+    [
+     26,
+     10,
+     32,
+     23
+    ],
+    [
+     96,
+     8,
+     100,
+     21
+    ]
+   ],
+   "en": "Next",
+   "erase": "tile:6",
+   "pad": 0,
+   "fill": "#eeeeee",
+   "outline": "#101010"
+  }
+ ],
+ "fd418b73eeef6bf4": [
+  {
+   "rect": [
+    27,
+    6,
+    96,
+    24
+   ],
+   "erase_rect": [
+    [
+     31,
+     6,
+     95,
+     23
+    ],
+    [
+     25,
+     10,
+     31,
+     23
+    ],
+    [
+     95,
+     8,
+     99,
+     21
+    ]
+   ],
+   "en": "Race",
+   "erase": "tile:6",
+   "pad": 0,
+   "fill": "#eeeeee",
+   "outline": "#101010"
+  }
+ ],
+ "b4c7ff4a3872c05f": [
+  {
+   "rect": [
+    27,
+    6,
+    96,
+    24
+   ],
+   "erase_rect": [
+    [
+     31,
+     6,
+     95,
+     23
+    ],
+    [
+     25,
+     10,
+     31,
+     23
+    ],
+    [
+     95,
+     8,
+     99,
+     21
+    ]
+   ],
+   "en": "Courses",
+   "erase": "tile:6",
+   "pad": 0,
+   "fill": "#eeeeee",
+   "outline": "#101010"
+  }
+ ],
+ "73d85cedecc18b40": [
+  {
+   "rect": [
+    27,
+    6,
+    96,
+    24
+   ],
+   "erase_rect": [
+    [
+     31,
+     6,
+     95,
+     23
+    ],
+    [
+     25,
+     10,
+     31,
+     23
+    ],
+    [
+     95,
+     8,
+     99,
+     21
+    ]
+   ],
+   "en": "Quit",
+   "erase": "tile:6",
+   "pad": 0,
+   "fill": "#eeeeee",
+   "outline": "#101010"
+  }
+ ],
+ "79792303c6f794b9": [
+  {
+   "rect": [
+    5,
+    283,
+    149,
+    300
+   ],
+   "en": "BATTLE POINTS",
+   "font": "italic",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#101010",
+   "erase": "#000000b4",
+   "size": 15,
+   "pad": 2
+  },
+  {
+   "rect": [
+    5,
+    314,
+    149,
+    331
+   ],
+   "en": "WIN BONUS",
+   "font": "italic",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#101010",
+   "erase": "#000000b4",
+   "size": 15,
+   "pad": 2
+  },
+  {
+   "rect": [
+    5,
+    341,
+    149,
+    356
+   ],
+   "en": "ADVANTAGE BONUS",
+   "font": "italic",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#101010",
+   "erase": "#000000b4",
+   "size": 15,
+   "pad": 2
+  },
+  {
+   "rect": [
+    5,
+    366,
+    149,
+    383
+   ],
+   "en": "POINTS EARNED",
+   "font": "italic",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#101010",
+   "erase": "#000000b4",
+   "size": 15,
+   "pad": 2
+  },
+  {
+   "rect": [
+    5,
+    392,
+    149,
+    408
+   ],
+   "en": "TOTAL POINTS",
+   "font": "italic",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#101010",
+   "erase": "#000000b4",
+   "size": 15,
+   "pad": 2
+  }
+ ],
+ "b56aa5236f48588f": [
+  {
+   "box": 0,
+   "en": "TAKUMI",
+   "font": "black"
+  }
+ ],
+ "bee01fb2d5259947": [
+  {
+   "box": 0,
+   "en": "TAKUMI",
+   "font": "bold"
+  }
+ ],
+ "8885fc81cd2311da": [
+  {
+   "rect": [
+    21,
+    3,
+    95,
+    24
+   ],
+   "en": "Kit A",
+   "font": "bold",
+   "fill": "#ffffff",
+   "outline": "#202020",
+   "align": "left",
+   "erase": "tile:5,0",
+   "ink": 150,
+   "pad": 0
+  },
+  {
+   "rect": [
+    21,
+    32,
+    95,
+    53
+   ],
+   "en": "Kit B",
+   "font": "bold",
+   "fill": "#ffffff",
+   "outline": "#202020",
+   "align": "left",
+   "erase": "tile:5,0",
+   "ink": 150,
+   "pad": 0
+  },
+  {
+   "rect": [
+    21,
+    61,
+    95,
+    82
+   ],
+   "en": "Kit C",
+   "font": "bold",
+   "fill": "#ffffff",
+   "outline": "#202020",
+   "align": "left",
+   "erase": "tile:5,0",
+   "ink": 150,
+   "pad": 0
+  },
+  {
+   "rect": [
+    21,
+    90,
+    95,
+    111
+   ],
+   "en": "Kit D",
+   "font": "bold",
+   "fill": "#ffffff",
+   "outline": "#202020",
+   "align": "left",
+   "erase": "tile:5,0",
+   "ink": 150,
+   "pad": 0
+  }
+ ],
+ "6be6a30ff925b009": [
+  {
+   "box": 0,
+   "en": "Tuning Points",
+   "font": "bold",
+   "align": "left"
+  },
+  {
+   "box": 1,
+   "en": "reached!",
+   "font": "bold",
+   "align": "left"
+  },
+  {
+   "box": 2,
+   "en": "fitted.",
+   "font": "bold",
+   "align": "left"
+  },
+  {
+   "box": 3,
+   "en": "Fit this?",
+   "font": "bold",
+   "align": "left"
+  },
+  {
+   "box": 4,
+   "en": "fitted.",
+   "font": "bold",
+   "align": "left"
+  },
+  {
+   "box": 5,
+   "en": "Maintenance Points",
+   "font": "bold",
+   "align": "left"
+  },
+  {
+   "box": 6,
+   "en": "done.",
+   "font": "bold",
+   "align": "left"
+  }
+ ],
+ "6e7305f2fed3ccf5": [
+  {
+   "region": [
+    0,
+    0,
+    230,
+    27
+   ],
+   "pick": "bright",
+   "en": "Next Tuning",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "none",
+   "erase": "#000000",
+   "pad": 2
+  }
+ ],
+ "452fdc9e3e453ac8": [
+  {
+   "box": 0,
+   "en": "SHINGO",
+   "font": "black"
+  }
+ ],
+ "2f5cb4f702dda3df": [
+  {
+   "box": 0,
+   "en": "SHINGO",
+   "font": "bold"
+  }
+ ],
+ "8ce6be3929af5b47": [
+  {
+   "rect": [
+    132,
+    5,
+    380,
+    27
+   ],
+   "en": "Back to the race.",
+   "font": "italic",
+   "fill": "#ffffff",
+   "outline": "#101010",
+   "erase": "tile:4,5",
+   "ink": 120,
+   "pad": 0
+  }
+ ],
+ "d4ad472c9061c824": [
+  {
+   "rect": [
+    120,
+    5,
+    392,
+    27
+   ],
+   "en": "Back to the replay.",
+   "font": "italic",
+   "fill": "#ffffff",
+   "outline": "#101010",
+   "erase": "tile:4,5",
+   "ink": 120,
+   "pad": 0
+  }
+ ],
+ "0e305918eb7513b8": [
+  {
+   "rect": [
+    120,
+    5,
+    392,
+    27
+   ],
+   "erase_rect": [
+    158,
+    5,
+    354,
+    27
+   ],
+   "en": "Stop the replay.",
+   "font": "italic",
+   "fill": "#ffffff",
+   "outline": "#101010",
+   "erase": "tile:4,5",
+   "ink": 120,
+   "pad": 0
+  }
+ ],
+ "85062435f61fd8a9": [
+  {
+   "rect": [
+    100,
+    5,
+    412,
+    27
+   ],
+   "en": "Restart the race from the beginning.",
+   "font": "italic",
+   "fill": "#ffffff",
+   "outline": "#101010",
+   "erase": "tile:4,5",
+   "ink": 120,
+   "pad": 0
+  }
+ ],
+ "2ccb7fbd486f45e1": [
+  {
+   "rect": [
+    120,
+    5,
+    392,
+    27
+   ],
+   "erase_rect": [
+    149,
+    5,
+    364,
+    27
+   ],
+   "en": "Quit this race.",
+   "font": "italic",
+   "fill": "#ffffff",
+   "outline": "#101010",
+   "erase": "tile:4,5",
+   "ink": 120,
+   "pad": 0
+  }
+ ],
+ "1daac124d900d19f": [
+  {
+   "box": 0,
+   "en": "Itsuki Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 1,
+   "en": "Takumi Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 2,
+   "en": "Shingo Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 3,
+   "en": "Nakazato Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 4,
+   "en": "Tokyo Duo Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 5,
+   "en": "Nobuhiko Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 6,
+   "en": "Mako & Sayuki Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 7,
+   "en": "Sakamoto Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 8,
+   "en": "Kyoko Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 9,
+   "en": "Kenta Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 10,
+   "en": "Keisuke Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 11,
+   "en": "Ryosuke Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 12,
+   "en": "Kenji Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 13,
+   "en": "Iketani Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 14,
+   "en": "Wataru Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 15,
+   "en": "Toru Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 16,
+   "en": "Daiki Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 17,
+   "en": "Smiley Sakai Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 18,
+   "en": "Tomoyuki Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 19,
+   "en": "Seiji Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 20,
+   "en": "Kyoichi Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 21,
+   "en": "Kai Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 22,
+   "en": "Bunta Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 23,
+   "en": "Atsuro Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 24,
+   "en": "Natsuki Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 25,
+   "en": "Tsukamoto Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  },
+  {
+   "box": 26,
+   "en": "???? Type",
+   "align": "left",
+   "fill": "#ffffff",
+   "outline": "#303030"
+  }
+ ],
+ "2fdd40edb342c990": [
+  {
+   "box": 0,
+   "en": "NAKAZATO",
+   "font": "black"
+  }
+ ],
+ "626ed0770d8ed958": [
+  {
+   "box": 0,
+   "en": "NAKAZATO",
+   "font": "bold"
+  }
+ ]
+}
